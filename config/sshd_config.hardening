@@ -1,0 +1,14 @@
+# Directives changed in /etc/ssh/sshd_config during the lab
+# Apply with: sudo systemctl restart ssh   (keep a second session open while testing)
+
+Port 22
+Banner /etc/ssh/banner.txt
+Subsystem sftp /usr/lib/openssh/sftp-server
+
+# Hardening applied after the brute-force test
+MaxAuthTries 4                  # was 10
+MaxSessions 4                   # was 10
+PubkeyAuthentication yes
+PasswordAuthentication no       # key-based login only
+
+# Next step (not applied in the lab): Fail2ban to ban IPs after repeated failures
